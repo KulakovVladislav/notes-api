@@ -52,7 +52,6 @@ class NoteStorage:
         if note_id not in self.notes:
             raise NoteNotFoundError(f"note with id {note_id} doesn't exist")
         del self.notes[note_id]
-        return None
 
     def find_by_tag(self, tag):
         """Yield copies of notes with the given tag, one by one.
@@ -142,7 +141,7 @@ print(list(storage4.find_by_tag("music")))
 
 print("\n7. search: changing a result does not change the storage")
 for note in storage4.find_by_tag("work"):
-    note.text = "измененный текст"
+    note.text = "changed text"
 print(storage4.get_note(1).text)
 
 print("\n8. search: note deleted during the search is skipped")
